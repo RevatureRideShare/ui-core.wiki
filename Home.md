@@ -109,5 +109,29 @@ Login
 * * ngOnInit() - assigns the checkbox to true or false based on current user’s ride status
 * * updateDriverStatus(user: User) : void - changes the activity of a driver to active or inactive
 
+### **Individual:**
+### Navbar
+* Redirects to:
+* * Home Component
+* * Profile Component
+* * Login Component (via Logout)
+### Footer
+* Displays company contact information
+### Driver (Used to view all drivers)
+* Variables:
+* * allDrivers: Observable<Array<User>> - contains a list of all drivers
+* * dataSource:  MatTableDataSource<User>() - contains the list of drivers in an NgMaterial DataSource to display in an NgMaterial table
+* * displayedColumns: string[] - contains the fields to display in the NgMaterial table from allDrivers
+* Methods:
+* * ngOnInit() : void - load all drivers from backend and filter them for the template
+### Admin (Used to view all users and remove any user)
+* Variables:
+* * allUsers: Observable<Array<User>> - contains a list of all non-admin users
+* * displayedColumns: string[] - contains the fields to display in the NgMaterial table from allUsers
+* Methods:
+* * ngOnInit() : void - load all non-admin users from backend and display them
+* * updateUser(user: User) : void - dispatches a new UpdateUserAction
+
+
 
 
