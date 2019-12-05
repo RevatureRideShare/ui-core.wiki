@@ -132,6 +132,133 @@ Login
 * * ngOnInit() : void - load all non-admin users from backend and display them
 * * updateUser(user: User) : void - dispatches a new UpdateUserAction
 
+## Services
+### Login
+* Methods:
+* * login(email: string, password: string): Observable<any> - sends request to URL location and returns a user if found
+### Registration
+* Methods:
+* * registerUser(user: User, password: string) : Observable<any> - sends request to URL location and returns a user if created
+### All-Drivers
+* Methods:
+* * getAllDrivers() : Observable<any> - sends a request to the URL to retrieve a list of drivers
+### All-Users
+* Methods:
+* * getAllUsers() : Observable<any> - sends a request to the URL to retrieve a list of non-admin users
+* * updateUser(user: User) : Observable<any> - sends a request to the URL to update the user
+### HousingLocation
+* Methods:
+* * getHousingLocations(): Observable<any> - sends a request to the URL to retrieve a list of HouseLocations
+### TrainingLocation
+* Methods:
+* * getTrainingLocations(): Observable<any> - sends a request to the URL to retrieve a list of TrainingLocation
+### Interceptor
+* Methods:
+* * intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> - intercepts an HttpRequest and inserts the JWT security token to the header of this request
+## Pipes
+### IsLocationPipe
+* transform(values: HouseLocation[], locationName: string, pure: false): any - returns true if trainingLocation.trainingLocationName === locationName and filters HouseLocation based on it
+## Actions
+### LoginUserAction
+* type: AllUsersActionTypes = ‘[LOGIN] Login User’
+* payload: <email: string, password: string>
+### LoginUserSuccessAction
+* type: AllUsersActionTypes = ‘[LOGIN] Login User Success’
+* payload: HttpResponse<any> (user: User in body, JWT: string in header)
+### LoginUserFailAction
+* type: AllUsersActionTypes = ‘[LOGIN] Login User Fail’
+* payload: Error
+### RegisterUserAction
+* type: AllUsersActionTypes = ‘[REGISTER] Register User’
+* payload: <user: User, password: string>
+### RegisterUserSuccessAction
+* type: AllUsersActionTypes = ‘[REGISTER] Register User Success’
+* payload: HttpResponse<any> (user: User in body, JWT: string in header)
+### RegisterUserFailAction
+* type: AllUsersActionTypes = ‘[REGISTER] Register User Fail’
+* payload: Error
+### UpdateUserAction
+* type: AllUsersActionTypes = ‘[UPDATE] Update User’
+* payload: user: User
+### UpdateUserSuccessAction
+* type: AllUsersActionTypes = ‘[UPDATE] Update User Success’
+* payload: user: User
+### UpdateUserFailAction
+* type: AllUsersActionTypes = ‘[UPDATE] Update User Fail’
+* payload: Error
+### LoadAllDriversAction
+* type: AllUsersActionTypes = ‘[HOME] Load All Drivers’
+### LoadAllDriversSuccessAction
+* type: AllUsersActionTypes = ‘[HOME] Load All Drivers Success’
+* payload: Array<User>
+### LoadAllDriversFailAction
+* type: AllUsersActionTypes = ‘[HOME] Load All Drivers Fail’
+* payload: Error
+### LoadAllUsersAction
+* type: AllUsersActionTypes = ‘[ADMIN] Load All Users’
+### LoadAllUsersSuccessAction
+* type: AllUsersActionTypes = ‘[ADMIN] Load All Users Success’
+* payload: Array<User>
+### LoadAllUsersFailAction
+* type: AllUsersActionTypes = ‘[ADMIN] Load All Fail’
+* payload: Error
+### LoadTrainingLocationsAction
+* type: LoadTrainingLocationsActionTypes = ‘[TRAINING_LOCATION] Load Training Locations’
+### LoadTrainingLocationsSuccessAction
+* type: LoadTrainingLocationsActionTypes = ‘[TRAINING_LOCATION] Load Training Locations Success’
+* payload: Array<TrainingLocation>
+### LoadTrainingLocationsFailAction
+* type: LoadTrainingLocationsActionTypes = ‘[TRAINING_LOCATION] Load Training Locations Fail’
+* payload: Error
+### LoadHousingLocationsAction
+* type: LoadHousingLocationsActionTypes = ‘[HOUSING_LOCATION] Load Housing Locations’
+### LoadHousingLocationsSuccessAction
+* type: LoadHousingLocationsActionTypes = ‘[HOUSING_LOCATION] Load Housing Locations Success’
+* payload: Array<HouseLocation>
+### LoadHousingLocationsFailAction
+* type: LoadHousingLocationsActionTypes = ‘[HOUSING_LOCATION] Load Housing Locations Fail’
+* payload: Error
+## Reducers
+### AllUserReducer
+* Handles all User-related actions:
+* * LoadAllUsersAction
+* * LoadAllUsersSuccessAction
+* * LoadAllUsersFailAction
+* * UpdateUserAction
+* * UpdateUserSuccessAction
+* * UpdateUserFailAction
+* * LoadAllDriversAction
+* * LoadAllDriversSuccessAction
+* * LoadAllDriversFailAction
+* * LoginUserAction
+* * LoginUserSuccessAction
+* * LoginUserFailAction
+* * RegisterUserAction
+* * RegisterUserSuccessAction
+* * RegisterUserFailAction
+### AllHousingReducer
+* Handles all HouseLocation-related actions:
+* * LoadHousingLocationsAction
+* * LoadHousingLocationsSuccessAction
+* * LoadHousingLocationsFailAction
+### AllTrainingReducer
+* Handles all TrainingLocation-related actions:
+* * LoadTrainingLocationsAction
+* * LoadTrainingLocationsSuccessAction
+* * LoadTrainingLocationsFailAction
+## Effects
+### AllUserEffects
+* loginUser$ - calls loginService.login and dispatches new LoginUserSuccessAction on a success and new LoginUserFailAction on a fail
+* register$ - calls registerService.registerUser and dispatches new RegisterUserSuccessAction on a success and new RegisterUserFailAction on a fail
+* getAllUsers$ - calls userService.getAllUsers and dispatches new LoadAllUsersSuccessAction on a success and LoadAllUsersFailAction on a fail
+* getAllDrivers$ - calls driverService.getAllDrivers and dispatches new LoadAllDriversSuccessAction on a success and LoadAllDriversFailAction on a fail
+* updateUser$ - calls userService.updateUser and dispatches new UpdateUserSuccessAction on a success and UpdateUserFailAction on a fail
+### LocationEffects
+* loadingTrainingLocation$ - calls trainingLocationService.getTrainingLocations and dispatches new LoadAllTrainingLocationsSuccessAction on a success and new LoadAllTrainingLocationsFailAction on a fail
+* loadingHousingLocation$ - calls housingLocationService.getHousingLocations and dispatches new LoadAllHouseLocationsSuccessAction on a success and new LoadAllHouseLocationsFailAction on a fail
+### RouteEffects
+* redirectLoginHome$ - redirects user to /home component from Login component
+* redirectRegisterHome$ - redirects user to /home component from Registration component
 
 
 
