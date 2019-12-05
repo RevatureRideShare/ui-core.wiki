@@ -260,5 +260,12 @@ Login
 * redirectLoginHome$ - redirects user to /home component from Login component
 * redirectRegisterHome$ - redirects user to /home component from Registration component
 
+## JSON Server
+### User Table
+* Endpoint : /user
+### HousingLocation Table
+* Endpoint: /housing-location
+### TrainingLocation Table
+* Endpoint: /training-location
 
 
