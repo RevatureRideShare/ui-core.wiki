@@ -77,12 +77,13 @@ Login
 * * password: string - contains password information for registration
 * * loading$: Observable<boolean> - used to display a loading notification while request processes
 * * error$ : Observable<Error> - used to display an error message if register() was not successful
+* * email: string - contains the email address entered by the new user
+* * firstName: string - contains the first name entered by the new user
+* * lastName: string - contains the last name entered by the new user
+* * phoneNumber: string - contains the phone number entered by the new user
+* * role: Role - contains the role selected by the new user, rider or driver
 * * allTrainingLocations: Observable<Array<TrainingLocation>> - contains all training locations
 * * allHouseLocations: Observable<Array<HouseLocation>> - contains all house locations
-* * filteredHouseLocations: Array<HouseLocation> - contains the filtered house locations
-* * houseLocation: HouseLocation - house location information for registering user
-* * trainingLocation: TrainingLocation - training location information for registering user
-* * car: Car - car information for registering user
 * * store: Store<IAppState> - contains the application state (injected via constructor)
 * Path: “/registration”
 * Methods:
