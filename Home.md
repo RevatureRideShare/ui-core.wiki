@@ -102,7 +102,6 @@ Login
 * Variables:
 * * loading$: Observable<boolean> - used to display a loading notification while request processes
 * * error$ : Observable<Error> - used to display an error message if register() was not successful
-* * user: User - user to make changes to
 * * currentUser: Observable<User> - contains the current user for the application
 * * active: boolean - current state of the checkbox
 * Path: “/profile”
